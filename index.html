@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G Rupa Sri Mahalakshmi — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B1220;
+    --panel:#121B2E;
+    --panel-2:#182238;
+    --trace:#233150;
+    --gold:#E8A33D;
+    --teal:#4FA9A4;
+    --paper:#EDEAE1;
+    --paper-dim:#A9B2C3;
+    --danger:#E8664B;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--gold);color:var(--ink);}
+
+  /* Circuit board backdrop */
+  .circuit-bg{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(var(--trace) 1px, transparent 1px),
+      linear-gradient(90deg, var(--trace) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:0.18;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 20%, black 40%, transparent 100%);
+  }
+
+  header, main, footer{position:relative; z-index:1;}
+
+  nav{
+    position:sticky; top:0; z-index:10;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px 6vw;
+    background:rgba(11,18,32,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--trace);
+  }
+  .logo{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.95rem;
+    color:var(--gold);
+    letter-spacing:0.5px;
+  }
+  .logo span{color:var(--paper-dim);}
+  nav ul{
+    display:flex; gap:32px; list-style:none;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.8rem;
+  }
+  nav a{
+    color:var(--paper-dim); text-decoration:none;
+    transition:color 0.2s;
+    position:relative;
+  }
+  nav a:hover, nav a:focus-visible{color:var(--gold);}
+  nav a:focus-visible{outline:2px solid var(--gold); outline-offset:4px;}
+
+  /* HERO */
+  .hero{
+    min-height:92vh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:0 6vw;
+    max-width:1100px;
+  }
+  .terminal{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.85rem;
+    color:var(--teal);
+    margin-bottom:28px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .dot-row{display:flex; gap:6px;}
+  .dot{width:9px;height:9px;border-radius:50%;}
+  .dot.r{background:#E8664B;} .dot.y{background:#E8A33D;} .dot.g{background:#4FA9A4;}
+  .terminal-text::after{
+    content:'';
+    display:inline-block;
+    width:8px; height:1em;
+    background:var(--gold);
+    margin-left:4px;
+    animation:blink 1s steps(1) infinite;
+    vertical-align:text-bottom;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  .hero h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:clamp(2.4rem, 7vw, 5.2rem);
+    line-height:1.05;
+    letter-spacing:-0.02em;
+    color:var(--paper);
+  }
+  .hero h1 .accent{color:var(--gold);}
+  .hero .role{
+    font-family:'JetBrains Mono',monospace;
+    font-size:clamp(0.9rem, 1.6vw, 1.15rem);
+    color:var(--paper-dim);
+    margin-top:20px;
+    max-width:640px;
+  }
+  .hero .role em{color:var(--teal); font-style:normal;}
+
+  .hero-cta{
+    margin-top:40px;
+    display:flex; gap:16px; flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.85rem;
+    padding:14px 26px;
+    border-radius:2px;
+    text-decoration:none;
+    border:1px solid var(--trace);
+    transition:all 0.25s;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary{background:var(--gold); color:var(--ink); border-color:var(--gold); font-weight:600;}
+  .btn-primary:hover{background:#F2B657;}
+  .btn-ghost{color:var(--paper); }
+  .btn-ghost:hover{border-color:var(--teal); color:var(--teal);}
+
+  section{padding:110px 6vw;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.78rem;
+    color:var(--gold);
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:14px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:'//'; color:var(--trace);}
+  h2{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(1.8rem,4vw,2.6rem);
+    font-weight:600;
+    margin-bottom:40px;
+    max-width:700px;
+  }
+
+  /* ABOUT */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:60px;
+    align-items:start;
+  }
+  .about-grid p{color:var(--paper-dim); font-size:1.05rem; margin-bottom:18px; max-width:56ch;}
+  .about-grid p strong{color:var(--paper); font-weight:600;}
+  .stat-card{
+    background:var(--panel);
+    border:1px solid var(--trace);
+    padding:26px;
+    border-radius:4px;
+    margin-bottom:18px;
+  }
+  .stat-card .num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:2rem; color:var(--gold); font-weight:600;
+  }
+  .stat-card .label{font-size:0.85rem; color:var(--paper-dim); margin-top:4px;}
+
+  /* SKILLS - circuit board */
+  .board{
+    position:relative;
+    background:var(--panel);
+    border:1px solid var(--trace);
+    border-radius:6px;
+    padding:60px 5vw;
+    overflow:hidden;
+  }
+  .board svg.traces{
+    position:absolute; inset:0; width:100%; height:100%;
+    z-index:0;
+  }
+  .nodes{
+    position:relative; z-index:1;
+    display:grid;
+    grid-template-columns:repeat(5, 1fr);
+    gap:24px;
+  }
+  .node{
+    background:var(--panel-2);
+    border:1px solid var(--trace);
+    border-radius:6px;
+    padding:26px 18px;
+    text-align:center;
+    transition:transform 0.25s, border-color 0.25s;
+  }
+  .node:hover{transform:translateY(-6px); border-color:var(--gold);}
+  .node .chip{
+    width:36px; height:36px; margin:0 auto 14px;
+    border:2px solid var(--teal);
+    border-radius:4px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.75rem; color:var(--teal); font-weight:600;
+  }
+  .node h3{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:1rem; margin-bottom:8px; color:var(--paper);
+  }
+  .node p{font-size:0.8rem; color:var(--paper-dim); font-family:'JetBrains Mono',monospace;}
+
+  /* multimedia strip */
+  .mm-strip{
+    margin-top:50px;
+    display:flex; gap:16px; flex-wrap:wrap;
+  }
+  .mm-tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.8rem;
+    color:var(--paper);
+    border:1px dashed var(--trace);
+    padding:10px 18px;
+    border-radius:20px;
+  }
+
+  /* EDUCATION timeline */
+  .timeline{border-left:2px solid var(--trace); padding-left:36px; max-width:640px;}
+  .t-item{position:relative; margin-bottom:44px;}
+  .t-item:last-child{margin-bottom:0;}
+  .t-item::before{
+    content:''; position:absolute; left:-43px; top:4px;
+    width:14px; height:14px; border-radius:50%;
+    background:var(--ink); border:2px solid var(--gold);
+  }
+  .t-item .year{font-family:'JetBrains Mono',monospace; color:var(--gold); font-size:0.85rem; margin-bottom:6px;}
+  .t-item h3{font-family:'Space Grotesk',sans-serif; font-size:1.25rem; margin-bottom:6px;}
+  .t-item p{color:var(--paper-dim); font-size:0.95rem;}
+
+  /* CONTACT */
+  .contact-panel{
+    background:var(--panel);
+    border:1px solid var(--trace);
+    border-radius:6px;
+    padding:60px 5vw;
+    text-align:center;
+  }
+  .contact-panel h2{margin:0 auto 18px; }
+  .contact-panel p{color:var(--paper-dim); max-width:520px; margin:0 auto 34px;}
+  .contact-links{display:flex; gap:20px; justify-content:center; flex-wrap:wrap;}
+
+  footer{
+    padding:30px 6vw 50px;
+    text-align:center;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.78rem;
+    color:var(--paper-dim);
+  }
+
+  @media (max-width:800px){
+    .about-grid{grid-template-columns:1fr;}
+    .nodes{grid-template-columns:repeat(2,1fr);}
+    nav ul{display:none;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .terminal-text::after{animation:none;}
+    .node{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="circuit-bg"></div>
+
+<nav>
+  <div class="logo">GRSM<span>.dev</span></div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section class="hero">
+    <div class="terminal">
+      <div class="dot-row">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+      </div>
+      <span class="terminal-text" id="terminalText"></span>
+    </div>
+    <h1>G Rupa Sri<br><span class="accent">Mahalakshmi</span></h1>
+    <p class="role">Diploma student, <em>3rd Year Computer Engineering</em> — building with Java, C, and Python, grounded in data structures and a flair for multimedia design.</p>
+    <div class="hero-cta">
+      <a href="#skills" class="btn btn-primary">View Skills →</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="eyebrow">About</div>
+    <h2>Engineering fundamentals, creative execution.</h2>
+    <div class="about-grid">
+      <div>
+        <p>I'm <strong>G Rupa Sri Mahalakshmi</strong>, a third-year Diploma student in <strong>Computer Engineering</strong>. My foundation is built on core programming — <strong>Java, C, and Python</strong> — and strengthened by a solid grip on <strong>Data Structures implemented in C</strong>, from linked lists and stacks to trees and graphs.</p>
+        <p>Alongside the logic side of things, I bring <strong>multimedia skills</strong> to the table — comfortable working across visual and digital media tools, which lets me pair technical problem-solving with an eye for presentation and design.</p>
+      </div>
+      <div>
+        <div class="stat-card">
+          <div class="num">3rd</div>
+          <div class="label">Year — Diploma in Computer Engineering</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">4+</div>
+          <div class="label">Core areas: Java · C · Python · Data Structures</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="eyebrow">Skills</div>
+    <h2>The stack, wired together.</h2>
+    <div class="board">
+      <svg class="traces" viewBox="0 0 1000 220" preserveAspectRatio="none">
+        <path d="M100,20 L100,200 M300,20 L300,200 M500,20 L500,200 M700,20 L700,200 M900,20 L900,200" stroke="#233150" stroke-width="1.5"/>
+        <circle cx="100" cy="110" r="3" fill="#4FA9A4"/>
+        <circle cx="300" cy="110" r="3" fill="#4FA9A4"/>
+        <circle cx="500" cy="110" r="3" fill="#4FA9A4"/>
+        <circle cx="700" cy="110" r="3" fill="#4FA9A4"/>
+        <circle cx="900" cy="110" r="3" fill="#4FA9A4"/>
+      </svg>
+      <div class="nodes">
+        <div class="node">
+          <div class="chip">JV</div>
+          <h3>Java</h3>
+          <p>OOP &amp; core syntax</p>
+        </div>
+        <div class="node">
+          <div class="chip">C</div>
+          <h3>C Programming</h3>
+          <p>Procedural fundamentals</p>
+        </div>
+        <div class="node">
+          <div class="chip">PY</div>
+          <h3>Python</h3>
+          <p>Scripting &amp; logic</p>
+        </div>
+        <div class="node">
+          <div class="chip">DS</div>
+          <h3>Data Structures</h3>
+          <p>Implemented in C</p>
+        </div>
+        <div class="node">
+          <div class="chip">MM</div>
+          <h3>Multimedia</h3>
+          <p>Visual &amp; design tools</p>
+        </div>
+      </div>
+      <div class="mm-strip">
+        <span class="mm-tag">Problem Solving</span>
+        <span class="mm-tag">Pointers &amp; Memory (C)</span>
+        <span class="mm-tag">Object-Oriented Design</span>
+        <span class="mm-tag">Digital Media Editing</span>
+        <span class="mm-tag">Algorithmic Thinking</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="eyebrow">Education</div>
+    <h2>Where it's being built.</h2>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="year">Currently — Year 3</div>
+        <h3>Diploma in Computer Engineering</h3>
+        <p>Coursework spanning Java, C, Python, and Data Structures through C, with practical exposure to multimedia tools and digital design.</p>
+      </div>
+      <div class="t-item">
+        <div class="year">Year 1–2</div>
+        <h3>Foundation Years</h3>
+        <p>Built core programming logic and problem-solving skills across C and Java, laying the groundwork for advanced coursework.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-panel">
+      <div class="eyebrow" style="justify-content:center;">Contact</div>
+      <h2 style="text-align:center;">Let's connect.</h2>
+      <p>Open to internships, academic collaborations, and opportunities to apply my programming and multimedia skills.</p>
+      <div class="contact-links">
+        <a href="mailto:your.email@example.com" class="btn btn-primary">Email Me</a>
+        <a href="#" class="btn btn-ghost">LinkedIn</a>
+        <a href="#" class="btn btn-ghost">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © 2026 G Rupa Sri Mahalakshmi — Computer Engineering, Diploma 3rd Year
+</footer>
+
+<script>
+  const text = "whoami >> Rupa Sri Mahalakshmi | Computer Engineering";
+  const el = document.getElementById('terminalText');
+  let i = 0;
+  function type(){
+    if(i <= text.length){
+      el.textContent = text.slice(0,i);
+      i++;
+      setTimeout(type, 35);
+    }
+  }
+  type();
+</script>
+
+</body>
+</html>
